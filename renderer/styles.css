@@ -561,6 +561,12 @@ table.matches tbody tr:hover { background: var(--row-hover); }
 /* ===== 玩家调查弹窗 ===== */
 .modal-box.wide { width: 720px; max-width: 94vw; max-height: 88vh; overflow-y: auto; }
 .inv-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+/* 弹窗标题栏（含 ✕）在内容滚动时固定在顶部；负边距抵消 .modal-box 的 20px 内边距，贴住弹窗上沿 */
+.modal-box > .inv-head {
+  position: sticky; top: -20px; z-index: 10;
+  margin: -20px -20px 10px; padding: 20px 20px 10px;
+  background: var(--card);
+}
 .inv-name { font-size: 18px; font-weight: 700; }
 .inv-ban {
   background: rgba(255,107,107,.12); color: var(--bad);
